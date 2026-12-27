@@ -123,10 +123,11 @@ addEventListener('keydown',e=>{if(e.target.closest('button,a')&&(e.key===' '||e.
    it starts with the first tap, click or key press. The button in the header mutes and unmutes it. */
 const bell=$('#sound'),bgm=new Audio('music.mp3?v=3');bgm.loop=true;bgm.preload='auto';
 let muted=false;try{muted=localStorage.getItem('cnc-muted')==='yes'}catch{}
-const show=()=>{const on=!bgm.paused;bell.classList.toggle('off',!on);bell.setAttribute('aria-label',on?'Mute music':'Unmute music');$('b',bell).textContent=on?'Mute':'Unmute'};
+const show=()=>{const on=!bgm.paused;bell.classList.toggle('off',!on);bell.setAttribute('aria-label',on?'Mute music':'Unmute music');$('b',bell).textContent=on?'On':'Off'};
+let note;const say=t=>{const n=$('#note');n.textContent=t;n.classList.remove('go');void n.offsetWidth;n.classList.add('go');clearTimeout(note);note=setTimeout(()=>n.classList.remove('go'),1400)};
 const music=()=>{if(muted||document.hidden)bgm.pause();else if(bgm.paused)bgm.play().catch(()=>{})};
 bgm.onplay=bgm.onpause=show;
-bell.onclick=()=>{muted=!bgm.paused;try{localStorage.setItem('cnc-muted',muted?'yes':'no')}catch{}music()};
+bell.onclick=()=>{muted=!bgm.paused;try{localStorage.setItem('cnc-muted',muted?'yes':'no')}catch{}music();show();say(muted?'Music off':'Music on');bell.classList.remove('hit');void bell.offsetWidth;bell.classList.add('hit')};
 ['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,e=>{if(!e.target.closest?.('#sound'))music()},{passive:true}));
 document.addEventListener('visibilitychange',music);show();music();
 

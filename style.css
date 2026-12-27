@@ -145,10 +145,17 @@ p{margin:0;text-shadow:2px 2px 0 var(--purple)}
  .day{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}.words{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;width:100%}.day h1{font-size:58px}.day h2{font-size:25px}.day p{font-size:17px}
  .day .cal{grid-area:1/2/4/3;align-self:center;width:112px}.day .cal b{font-size:58px}.day .photo{width:min(80%,38vh)}
 }
-/* mute button */
-#sound{flex:none;gap:10px;justify-content:center;box-sizing:border-box;min-width:44px;padding:0 14px;background:var(--coral);color:var(--purple);clip-path:var(--px);text-shadow:none}
-#sound b{font-weight:400;font-size:17px}#sound svg{width:26px}
-#sound .cross{display:none}#sound.off .cross{display:block}#sound.off .waves{display:none}
-@media(hover:hover){#sound:hover{background:var(--white)}}#sound:focus-visible{background:var(--white)}
+/* music button: on = orange with moving sound waves, off = dark with a cross */
+#sound{flex:none;gap:9px;justify-content:center;box-sizing:border-box;min-width:92px;padding:0 13px;background:var(--coral);color:var(--purple);clip-path:var(--px);text-shadow:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#sound b{font-weight:400;font-size:17px;min-width:28px}#sound svg{width:26px}
+#sound .cross{display:none}
+#sound .waves{animation:wave .667s steps(2) infinite}@keyframes wave{50%{opacity:.25}}
+#sound.off{background:var(--blue);color:var(--white)}
+#sound.off .cross{display:block;fill:var(--coral)}#sound.off .waves{display:none}
+#sound:active{transform:scale(.88)}#sound.hit{animation:hitbtn .35s steps(6)}@keyframes hitbtn{0%{transform:scale(.8)}50%{transform:scale(1.15)}}
+#sound:focus-visible{outline:3px solid var(--white)}
+#note{position:absolute;z-index:4;top:76px;left:50%;transform:translateX(-50%);padding:14px 24px;background:var(--white);color:var(--purple);font:20px/1 Novaro,sans-serif;text-transform:uppercase;white-space:nowrap;clip-path:var(--px);visibility:hidden;pointer-events:none}
+#note.go{visibility:visible;animation:note .3s steps(5)}@keyframes note{from{transform:translate(-50%,-60px)}}
 #pips i{flex:0 1 12px}
-@media(max-width:760px){#pips i{flex-basis:7px}#sound{padding:0 9px}#sound b{display:none}}
+@media(max-width:760px){#pips i{flex-basis:7px}#sound{padding:0 9px;min-width:76px;gap:7px}#sound b{font-size:15px;min-width:24px}#sound svg{width:23px}.wide{display:none}}
+@media(prefers-reduced-motion:reduce){#sound .waves,#sound.hit,#note.go{animation:none}}
