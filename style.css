@@ -145,3 +145,10 @@ p{margin:0;text-shadow:2px 2px 0 var(--purple)}
  .day{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}.words{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;width:100%}.day h1{font-size:58px}.day h2{font-size:25px}.day p{font-size:17px}
  .day .cal{grid-area:1/2/4/3;align-self:center;width:112px}.day .cal b{font-size:58px}.day .photo{width:min(80%,38vh)}
 }
+/* music */
+#sound{width:44px;justify-content:center;flex:none}#sound svg{width:26px;overflow:visible;filter:drop-shadow(2px 2px 0 var(--purple))}#sound .slash{display:none}#sound.off .slash{display:block}
+#sound:not(.off) svg{animation:beat .667s steps(2) infinite alternate}@keyframes beat{to{transform:translateY(-3px)}}
+#tap{gap:12px;animation:pop .4s 1.2s steps(5) backwards}#tap svg{width:20px}#tap.done{visibility:hidden}
+#pips i{flex:0 1 12px}
+@media(max-width:760px){#pips i{flex-basis:7px}#sound{margin:0 -6px}}
+@media(prefers-reduced-motion:reduce){#sound svg{animation:none!important}#tap{animation-name:fade}}
