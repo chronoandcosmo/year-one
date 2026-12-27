@@ -119,27 +119,16 @@ $('#up').onclick=()=>go(at-1);$('#down').onclick=()=>go(at+1);$('#home').onclick
 addEventListener('keydown',e=>{if(e.target.closest('button,a')&&(e.key===' '||e.key==='Enter'))return;
   const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];
   if(d){e.preventDefault();go(at+d)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
-/* background music: intro, then a seamless loop. Browsers only allow sound after a tap, click or key press, so it starts with the first one.
-   LOOP is in seconds inside music.mp3; VOLUME is 0 to 1 */
-const LOOP=[7.99,29.3233],VOLUME=.5,bell=$('#sound'),tap=$('#tap');
-let wantMusic=true,ctx,gain,ready,plain,playing=false;
-try{wantMusic=localStorage.getItem('cnc-music')!=='off'}catch{}
-const bytes=fetch('music.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>null);
-function show(){bell.classList.toggle('off',!playing);bell.setAttribute('aria-pressed',playing);bell.setAttribute('aria-label',playing?'Turn music off':'Turn music on');tap.classList.toggle('done',playing)}
-function setup(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.reject();
-  ctx=new A();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);ctx.onstatechange=()=>{playing=ctx.state==='running'&&wantMusic;show()};
-  return bytes.then(b=>{if(!b)throw 0;return new Promise((ok,no)=>ctx.decodeAudioData(b,ok,no))}).then(buf=>{const n=ctx.createBufferSource();n.buffer=buf;n.loop=true;n.loopStart=LOOP[0];n.loopEnd=LOOP[1];n.connect(gain);n.start();
-    gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(VOLUME,ctx.currentTime+.6)})}
-function usePlain(){plain=new Audio('music.mp3');plain.volume=VOLUME;plain.ontimeupdate=()=>{if(plain.currentTime>LOOP[1])plain.currentTime=LOOP[0]};plain.onplay=plain.onpause=()=>{playing=!plain.paused;show()};return plain.play().catch(()=>{})}
-function music(){if(document.hidden||!wantMusic){ctx?.suspend();plain?.pause();return}
-  if(plain){plain.play().catch(()=>{});return}
-  if(!ready)ready=setup().catch(usePlain);
-  if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})}
-const keep=()=>{try{localStorage.setItem('cnc-music',wantMusic?'on':'off')}catch{}};
-bell.onclick=()=>{wantMusic=!playing;keep();music();if(!wantMusic){playing=false;show()}};
-tap.onclick=()=>{wantMusic=true;keep();music()};
-['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,e=>{if(!playing&&wantMusic&&!e.target.closest?.('#sound'))music()},{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(ready)music()});show();
+/* background music. It tries to start by itself; where the browser refuses sound until someone touches the page,
+   it starts with the first tap, click or key press. The button in the header mutes and unmutes it. */
+const bell=$('#sound'),bgm=new Audio('music.mp3?v=3');bgm.loop=true;bgm.preload='auto';
+let muted=false;try{muted=localStorage.getItem('cnc-muted')==='yes'}catch{}
+const show=()=>{const on=!bgm.paused;bell.classList.toggle('off',!on);bell.setAttribute('aria-label',on?'Mute music':'Unmute music');$('b',bell).textContent=on?'Mute':'Unmute'};
+const music=()=>{if(muted||document.hidden)bgm.pause();else if(bgm.paused)bgm.play().catch(()=>{})};
+bgm.onplay=bgm.onpause=show;
+bell.onclick=()=>{muted=!bgm.paused;try{localStorage.setItem('cnc-muted',muted?'yes':'no')}catch{}music()};
+['pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,e=>{if(!e.target.closest?.('#sound'))music()},{passive:true}));
+document.addEventListener('visibilitychange',music);show();music();
 
 const hot=window.claude?.hot,start=d=>{if(d?.at)stage.scrollTo({top:slides[d.at].offsetTop,behavior:'auto'})};
 hot?.snapshot?.(()=>({at}));if(hot?.ready)hot.ready(start);else start(hot?.data);
