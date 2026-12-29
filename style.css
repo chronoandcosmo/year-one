@@ -73,6 +73,8 @@ p{margin:0;text-shadow:2px 2px 0 var(--purple)}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
 .barr .r,.barr .v{font:26px/1 Novaro,sans-serif;text-shadow:none}.barr.one .r,.barr.one .v{color:var(--coral)}
 .barr img{max-width:92px;max-height:42px;display:block}.barr .w{font:17px/1 Novaro,sans-serif;text-transform:uppercase}
+/* keeps room for the final number, so names never re-wrap while it counts up */
+.barr .v[data-w]{display:grid;justify-items:end;white-space:nowrap}.barr .v[data-w]::before{content:attr(data-w);height:0;overflow:hidden;visibility:hidden}
 .new{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
 .new div{display:flex;gap:18px;align-items:center}.new div:first-child{grid-column:1/-1}
 .new b{font:44px/1 Novaro,sans-serif;color:var(--coral);text-shadow:var(--sh)}

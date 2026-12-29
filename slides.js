@@ -73,7 +73,7 @@ function body(i){const c=CARDS[i],num=(n,s='',cl='')=>`<div class="nov big ${cl}
     <div role="button" tabindex="0" class="photo" aria-label="Grand opening day video, tap to pause or play"><video src="dayone.mp4" poster="dayone.jpg" muted autoplay loop playsinline webkit-playsinline preload="metadata"></video><span>Grand opening day</span></div></div>`;
   }
   const top=c.list[0][2]||0;
-  return`<h2>${c.title}</h2><div class="bars">${c.list.map((r,n)=>`<div class="barr ${n?'':'one'}" style="--w:${top?84+16*(r[2]/top-.45)/.55:100-n*4}%;animation-delay:${200+n*260}ms"><span class="r">${r[3]||n+1}</span>${logo(r[0])}<span>${r[1]}</span>${r[2]?`<span class="v" data-n="${r[2]}" data-p="${c.money?'$':''}" data-d="${350+n*260}" data-t="900">0</span>`:'<span class="v"></span>'}</div>`).join('')}</div><p>${c.note}</p>`}
+  return`<h2>${c.title}</h2><div class="bars">${c.list.map((r,n)=>`<div class="barr ${n?'':'one'}" style="--w:${top?84+16*(r[2]/top-.45)/.55:100-n*4}%;animation-delay:${200+n*260}ms"><span class="r">${r[3]||n+1}</span>${logo(r[0])}<span>${r[1]}</span>${r[2]?`<span class="v" data-w="${(c.money?'$':'')+fmt(r[2]).replace(/\d/g,7)}" data-n="${r[2]}" data-p="${c.money?'$':''}" data-d="${350+n*260}" data-t="900">0</span>`:'<span class="v"></span>'}</div>`).join('')}</div><p>${c.note}</p>`}
 
 /* the 19 games: sort by first event or by number of events. */
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
